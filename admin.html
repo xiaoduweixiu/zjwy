@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>IPhone总成报价后台</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      padding: 34px 18px 52px;
+    }
+
+    .admin-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .admin-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(148, 163, 253, 0.28);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    body.theme-light .admin-card {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.06);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+    }
+
+    .admin-card__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .admin-card__title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .admin-card__subtitle {
+      font-size: 12px;
+      opacity: 0.8;
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-row label {
+      font-size: 12px;
+      opacity: 0.85;
+    }
+
+    .login-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .login-error {
+      color: #ef4444;
+      font-size: 12px;
+      min-height: 16px;
+    }
+
+    .series-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .series-card {
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(148, 163, 253, 0.06));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    body.theme-light .series-card {
+      background: #f8fafc;
+      border-color: rgba(148, 163, 184, 0.36);
+      box-shadow: 0 10px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .series-card__head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .series-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .series-tagline {
+      font-size: 12px;
+      opacity: 0.8;
+    }
+
+    .series-tagline:empty {
+      display: none;
+    }
+
+    .series-chip {
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(255, 255, 255, 0.06);
+      color: inherit;
+    }
+
+    body.theme-light .series-chip {
+      background: #ffffff;
+    }
+
+    .model-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .model-row {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    body.theme-light .model-row {
+      background: #ffffff;
+      border-color: rgba(148, 163, 184, 0.26);
+    }
+
+    .model-row__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .model-row__name {
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.01em;
+    }
+
+    .grade-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+    }
+
+    .grade-input {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    body.theme-light .grade-input {
+      background: #f8fafc;
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .grade-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+      color: #f8fafc;
+      flex-shrink: 0;
+    }
+
+    .grade-input:nth-child(1) .grade-chip {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+    }
+
+    .grade-input:nth-child(2) .grade-chip {
+      background: linear-gradient(135deg, #f59e0b, #eab308);
+      color: #111827;
+    }
+
+    .grade-input:nth-child(3) .grade-chip {
+      background: linear-gradient(135deg, #9ca3af, #6b7280);
+    }
+
+    .admin-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 10px;
+      font-size: 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(255, 255, 255, 0.12);
+      color: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    body.theme-light .admin-input {
+      background: #ffffff;
+    }
+
+    .admin-input:focus {
+      border-color: rgba(129, 140, 248, 0.8);
+      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.25);
+    }
+
+    .admin-actions {
+      margin-top: 18px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .admin-actions--inline {
+      margin-top: 0;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1024px) {
+      .model-row {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+      }
+
+      .model-row__head {
+        margin-bottom: 2px;
+      }
+    }
+
+    .admin-btn {
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 13px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.18s ease, background 0.18s ease;
+      color: inherit;
+    }
+
+    .admin-btn.primary {
+      background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+      color: #f8fafc;
+      box-shadow: 0 10px 24px rgba(59, 130, 246, 0.35);
+    }
+
+    .admin-btn.primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(59, 130, 246, 0.45);
+    }
+
+    .admin-btn.ghost {
+      background: transparent;
+      border-color: rgba(148, 163, 184, 0.5);
+      color: inherit;
+    }
+
+    body.theme-light .admin-btn.ghost {
+      border-color: rgba(148, 163, 184, 0.6);
+    }
+
+    .admin-btn.ghost:hover {
+      background: rgba(148, 163, 184, 0.12);
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 22px 12px 40px;
+      }
+
+      .admin-card__head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .admin-actions {
+        justify-content: stretch;
+      }
+
+      .admin-btn.primary {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body class="theme-glass">
+  <header class="page-header">
+    <h1>IPhone总成报价 — 后台</h1>
+    <p class="subtitle">修改 A / B / C 价格后一键保存</p>
+    <button class="theme-toggle">🌙 深色</button>
+  </header>
+
+  <main class="admin-wrap">
+    <section class="admin-card" id="login-card">
+      <div class="admin-card__head">
+        <div>
+          <div class="admin-card__title">后台登录</div>
+          <div class="admin-card__subtitle">输入账号与密码进入管理</div>
+        </div>
+      </div>
+      <form id="login-form" class="login-form">
+        <div class="form-row">
+          <label for="login-user">账号</label>
+          <input id="login-user" name="user" class="admin-input" autocomplete="username" />
+        </div>
+        <div class="form-row">
+          <label for="login-pass">密码</label>
+          <input id="login-pass" name="pass" type="password" class="admin-input" autocomplete="current-password" />
+        </div>
+        <div class="login-actions">
+          <span class="login-error" id="login-error"></span>
+          <button type="submit" class="admin-btn primary">登录</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="admin-card" id="panel-card" style="display:none;">
+      <div class="admin-card__head">
+        <div>
+          <div class="admin-card__title">价格面板</div>
+          <div class="admin-card__subtitle">直接编辑 A / B / C 后保存</div>
+        </div>
+        <div class="admin-actions admin-actions--inline">
+          <button class="admin-btn ghost" id="reload-btn">重新加载</button>
+          <button class="admin-btn primary" id="save-btn">保存到服务器</button>
+        </div>
+      </div>
+
+      <div class="series-grid" id="series-grid"></div>
+    </section>
+
+    <p class="page-footer">
+      提示：本页只改价格数据，不会触发重新构建，基本不占用额外构建学分。
+    </p>
+  </main>
+
+  <script>
+    /* 主题切换：与首页保持一致 */
+    (function () {
+      const body = document.body;
+      const btn = document.querySelector('.theme-toggle');
+      const KEY = 'priceTheme';
+
+      function applyTheme(theme) {
+        body.classList.remove('theme-glass', 'theme-light');
+        body.classList.add(theme);
+        btn.textContent = theme === 'theme-glass' ? '🌙 深色' : '☀ 浅色';
+      }
+
+      const saved = localStorage.getItem(KEY);
+      if (saved) {
+        applyTheme(saved);
+      }
+
+      btn.addEventListener("click", () => {
+        const next = body.classList.contains("theme-glass") ? "theme-light" : "theme-glass";
+        applyTheme(next);
+        localStorage.setItem(KEY, next);
+      });
+    })();
+
+    // 系列与机型：与 index.html 一一对应
+    const SERIES = [
+      {
+        label: "12 系列",
+        desc: "Mini / 12 / Pro / Pro Max",
+        models: ["iPhone 12 Mini", "iPhone 12", "iPhone 12 Pro", "iPhone 12 Pro Max"]
+      },
+      {
+        label: "13 系列",
+        models: ["iPhone 13 Mini", "iPhone 13", "iPhone 13 Pro", "iPhone 13 Pro Max"]
+      },
+      {
+        label: "14 系列",
+        models: ["iPhone 14", "iPhone 14 Plus", "iPhone 14 Pro", "iPhone 14 Pro Max"]
+      },
+      {
+        label: "15 系列",
+        models: ["iPhone 15", "iPhone 15 Plus", "iPhone 15 Pro", "iPhone 15 Pro Max"]
+      },
+      {
+        label: "16 系列",
+        models: ["iPhone 16", "iPhone 16 Plus", "iPhone 16 Pro", "iPhone 16 Pro Max"]
+      },
+      {
+        label: "17 系列",
+        models: ["iPhone 17", "iPhone 17 Air", "iPhone 17 Pro", "iPhone 17 Pro Max"]
+      }
+    ];
+
+    const AUTH_USER = 'zjwy';
+    const AUTH_PASS = 'baojiadan666';
+    const AUTH_FLAG = 'priceAdminAuthed';
+    let ADMIN_KEY = null;
+
+    function renderCards() {
+      const grid = document.getElementById('series-grid');
+      grid.innerHTML = '';
+
+      SERIES.forEach(series => {
+        const card = document.createElement('div');
+        card.className = 'series-card';
+
+        const modelRows = series.models.map(name => {
+          const gradeInputs = ['A', 'B', 'C'].map(grade => `
+            <div class="grade-input">
+              <span class="grade-chip">${grade}</span>
+              <input class="admin-input" data-model="${name}" data-grade="${grade}" placeholder="${grade} 价" />
+            </div>
+          `).join('');
+
+          return `
+            <div class="model-row">
+              <div class="model-row__head">
+                <div class="model-row__name">${name}</div>
+              </div>
+              <div class="grade-inputs">${gradeInputs}</div>
+            </div>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="series-card__head">
+            <div>
+              <div class="series-title">${series.label}</div>
+              <div class="series-tagline">${series.desc || ''}</div>
+            </div>
+            <div class="series-chip">${series.models.length} 款</div>
+          </div>
+          <div class="model-list">${modelRows}</div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    function setAuthed(on) {
+      const loginCard = document.getElementById('login-card');
+      const panelCard = document.getElementById('panel-card');
+      if (on) {
+        ADMIN_KEY = AUTH_PASS;
+        localStorage.setItem(AUTH_FLAG, '1');
+        loginCard.style.display = 'none';
+        panelCard.style.display = '';
+        renderCards();
+        loadFromServer();
+      } else {
+        ADMIN_KEY = null;
+        localStorage.removeItem(AUTH_FLAG);
+        loginCard.style.display = '';
+        panelCard.style.display = 'none';
+      }
+    }
+
+    function bindLogin() {
+      const form = document.getElementById('login-form');
+      const errorEl = document.getElementById('login-error');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        errorEl.textContent = '';
+        const user = (form.user.value || '').trim();
+        const pass = (form.pass.value || '').trim();
+        if (user === AUTH_USER && pass === AUTH_PASS) {
+          setAuthed(true);
+        } else {
+          errorEl.textContent = '账号或密码错误';
+        }
+      });
+    }
+
+    async function loadFromServer() {
+      if (!ADMIN_KEY) return;
+      try {
+        const res = await fetch('/.netlify/functions/prices');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+
+        document.querySelectorAll('.admin-input').forEach(input => {
+          const model = input.dataset.model;
+          const grade = input.dataset.grade;
+          const p = data[model];
+          input.value = p && p[grade] != null ? p[grade] : '';
+        });
+      } catch (err) {
+        alert('读取服务器价格失败，具体看控制台日志');
+        console.error(err);
+      }
+    }
+
+    async function saveToServer() {
+      if (!ADMIN_KEY) {
+        alert('请先登录');
+        return;
+      }
+
+      const payload = {};
+      document.querySelectorAll('.admin-input').forEach(input => {
+        const model = input.dataset.model;
+        const grade = input.dataset.grade;
+        const value = input.value.trim();
+        if (!payload[model]) payload[model] = {};
+        if (value !== '') payload[model][grade] = value;
+      });
+
+      try {
+        const res = await fetch('/.netlify/functions/prices', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-admin-key': ADMIN_KEY,
+          },
+          body: JSON.stringify(payload),
+        });
+
+        if (!res.ok) {
+          const text = await res.text();
+          throw new Error('HTTP ' + res.status + ': ' + text);
+        }
+
+        alert('已保存');
+      } catch (err) {
+        alert('保存失败，具体看控制台日志');
+        console.error(err);
+      }
+    }
+
+    bindLogin();
+    if (localStorage.getItem(AUTH_FLAG) === '1') {
+      setAuthed(true);
+    }
+
+    document.getElementById('reload-btn').addEventListener('click', loadFromServer);
+    document.getElementById('save-btn').addEventListener('click', saveToServer);
+  </script>
+</body>
+</html>

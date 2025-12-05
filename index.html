@@ -401,6 +401,12 @@
     });
   })();
 
+  function formatPriceWithRmb(value) {
+    const str = String(value ?? '').trim();
+    if (!str) return '';
+    return /^[¥￥]/.test(str) ? str : `¥${str}`;
+  }
+
   /* ========== 从 Netlify Function 加载价格 ========== */
   async function loadPrices() {
     try {
@@ -420,9 +426,9 @@
         const bEl = card.querySelector('.row-b .row-price');
         const cEl = card.querySelector('.row-c .row-price');
 
-        if (aEl && prices.A != null) aEl.textContent = prices.A;
-        if (bEl && prices.B != null) bEl.textContent = prices.B;
-        if (cEl && prices.C != null) cEl.textContent = prices.C;
+        if (aEl && prices.A != null) aEl.textContent = formatPriceWithRmb(prices.A);
+        if (bEl && prices.B != null) bEl.textContent = formatPriceWithRmb(prices.B);
+        if (cEl && prices.C != null) cEl.textContent = formatPriceWithRmb(prices.C);
 
         [aEl, bEl, cEl].forEach(el => {
           if (el && el.textContent !== '待填写') {
